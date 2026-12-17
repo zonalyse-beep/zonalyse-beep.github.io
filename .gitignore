@@ -1,0 +1,9 @@
+site/data/
+site/*.html
+site/villes/
+site/ouvrir/
+site/metiers/
+site/robots.txt
+site/sitemap.xml
+site/assets/favicon.svg
+__pycache__/

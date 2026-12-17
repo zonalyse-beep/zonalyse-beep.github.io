@@ -1,0 +1,51 @@
+# À placer dans .github/workflows/deploy.yml du dépôt Zonalyse (une fois GitHub connecté).
+# Construit les données et les pages à partir des sources Insee, contrôle la cohérence,
+# puis publie le site sur GitHub Pages. Aucune clé ni secret nécessaire.
+name: Construire et publier Zonalyse
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 5 2 1,4,7,10 *"   # le 2 de chaque trimestre, 5 h UTC
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Dépendances
+        run: pip install duckdb pandas numpy scipy pyproj pyarrow
+      - name: Sources Insee
+        run: bash pipeline/fetch_sources.sh "$RUNNER_TEMP/raw"
+      - name: Données
+        run: python pipeline/build_data.py --raw "$RUNNER_TEMP/raw" --out site/data
+      - name: Contrôles de cohérence
+        run: node pipeline/tests/smoke.mjs site/data
+      - name: Pages
+        run: node pipeline/build_pages.mjs --site site --data site/data
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

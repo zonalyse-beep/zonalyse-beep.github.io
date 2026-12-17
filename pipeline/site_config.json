@@ -1,0 +1,59 @@
+{
+  "siteName": "Zonalyse",
+  "baseUrl": "https://zonalyse-beep.github.io/",
+  "contactEmail": "zonalyse@gmail.com",
+  "editorName": null,
+  "editorStatus": "Personne physique agissant à titre non professionnel, dont l'identité a été communiquée à l'hébergeur (article 6, III, 2 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique). Projet en phase de test : aucune vente n'est réalisée à ce jour.",
+  "host": {
+    "name": "GitHub, Inc. (service GitHub Pages)",
+    "address": "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis",
+    "url": "https://github.com"
+  },
+  "price": 19,
+  "proPrice": 49,
+  "paymentsOpen": false,
+  "accessCodesFile": "../ops/codes-acces.json",
+  "examples": [
+    [
+      "boulangerie",
+      "29039"
+    ],
+    [
+      "coiffure",
+      "35238"
+    ],
+    [
+      "micro-creche",
+      "56078"
+    ]
+  ],
+  "seoMinPopCity": 10000,
+  "seoMinPopTrade": 50000,
+  "seoTrades": [
+    "boulangerie",
+    "boucherie",
+    "primeur",
+    "caviste",
+    "epicerie",
+    "alimentation-specialisee",
+    "restaurant",
+    "restauration-rapide",
+    "coiffure",
+    "institut-beaute",
+    "pressing-laverie",
+    "auto-ecole",
+    "salle-de-sport",
+    "micro-creche",
+    "fleuriste",
+    "opticien",
+    "vetements",
+    "librairie",
+    "kinesitherapeute",
+    "infirmier",
+    "orthophoniste",
+    "psychologue",
+    "dentiste",
+    "medecin-generaliste"
+  ],
+  "accessHashesFile": "access_hashes.json"
+}
